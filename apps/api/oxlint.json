@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/crates/oxc_linter/src/rules.rs",
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-floating-promises": "warn",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@nestjs/common",
+            "importNames": [
+              "HttpException",
+              "BadGatewayException",
+              "BadRequestException",
+              "ConflictException",
+              "ForbiddenException",
+              "GatewayTimeoutException",
+              "GoneException",
+              "HttpVersionNotSupportedException",
+              "ImATeapotException",
+              "InternalServerErrorException",
+              "MethodNotAllowedException",
+              "MisdirectedException",
+              "NotAcceptableException",
+              "NotFoundException",
+              "NotImplementedException",
+              "PayloadTooLargeException",
+              "PreconditionFailedException",
+              "RequestTimeoutException",
+              "ServiceUnavailableException",
+              "UnauthorizedException",
+              "UnprocessableEntityException",
+              "UnsupportedMediaTypeException"
+            ],
+            "message": "Use a DomainException or OperationalException from src/shared/exceptions instead of HTTP exceptions."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/http/**", "src/shared/filters/**"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "env": {
+    "node": true
+  }
+}
