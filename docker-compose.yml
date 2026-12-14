@@ -1,0 +1,79 @@
+# Development stack: PostgreSQL + API (apps/api) + web (apps/web) + observability (otel-lgtm).
+# Values come from .env (copy .env.example). Changes in apps/*/src reload automatically.
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      # PostgreSQL 18+ keeps its data under /var/lib/postgresql (in a version-specific folder).
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      target: dev
+    init: true
+    environment:
+      PORT: ${API_PORT}
+      # Required by the API. The web calls it through its own proxy (same origin), not through CORS.
+      CORS_ORIGIN: http://localhost:${WEB_PORT}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      ADVISOR_ENCRYPTION_KEY: ${ADVISOR_ENCRYPTION_KEY}
+      ADVISOR_DOCUMENT_PEPPER: ${ADVISOR_DOCUMENT_PEPPER}
+      CURRENT_CAMPAIGN: ${CURRENT_CAMPAIGN}
+      LOG_LEVEL: debug
+      # OpenTelemetry: read by src/instrumentation.ts before Nest starts (not validated by env.validation.ts).
+      # Set OTEL_SDK_DISABLED=true to run without sending telemetry.
+      OTEL_SERVICE_NAME: belleza-andina-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-lgtm:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+    ports:
+      - "${API_PORT}:${API_PORT}"
+    volumes:
+      - ./apps/api/src:/app/src
+    depends_on:
+      db:
+        condition: service_healthy
+      otel-lgtm:
+        condition: service_started
+
+  web:
+    build:
+      context: ./apps/web
+      target: dev
+    init: true
+    environment:
+      # The Vite dev server forwards /api/* to the API inside the Compose network.
+      API_PROXY_TARGET: http://api:${API_PORT}
+    ports:
+      - "${WEB_PORT}:5173"
+    volumes:
+      - ./apps/web/src:/app/src
+    depends_on:
+      - api
+
+  otel-lgtm:
+    # Development-only observability backend: Grafana + OpenTelemetry Collector
+    # + Tempo (traces) + Prometheus (metrics) + Loki (logs). Not for production.
+    image: grafana/otel-lgtm:0.43.0
+    ports:
+      - "${GRAFANA_PORT}:3000" # Grafana UI, user admin / password admin
+    volumes:
+      - otel-lgtm-data:/data
+
+volumes:
+  db-data:
+  otel-lgtm-data:
