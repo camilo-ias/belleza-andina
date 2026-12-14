@@ -1,0 +1,30 @@
+/* Imported once, from src/main.tsx. Component styles live in CSS Modules next to each component. */
+@import './tokens.css';
+@import './reset.css';
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Only focused from code (the page heading after a navigation, <main> via the skip link):
+   they are not controls, so no focus ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
