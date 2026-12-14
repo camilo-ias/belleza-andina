@@ -1,0 +1,2 @@
+# Line endings are always LF, also on Windows (Prettier requires it).
+* text=auto eol=lf

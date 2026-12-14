@@ -1,0 +1,22 @@
+# Local environment files with credentials (commit .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Dependencies, build output and test reports
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Editors and operating system
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Claude Code settings
+.claude/settings.local.json
