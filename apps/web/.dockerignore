@@ -1,0 +1,22 @@
+# Dependencies and build output (rebuilt inside the image)
+node_modules
+dist
+coverage
+
+# Local environment files (configuration is passed when the container starts)
+.env
+.env.*
+
+# Editors and logs
+.vscode
+.idea
+*.log
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+
+# Playwright output
+test-results
+playwright-report
+blob-report

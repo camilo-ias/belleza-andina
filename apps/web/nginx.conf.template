@@ -1,0 +1,33 @@
+# Server block of the production image. At startup, the nginx image renders this file into
+# /etc/nginx/conf.d/default.conf, replacing ${API_PROXY_TARGET} with that environment variable
+# (e.g. http://api:3000 with Docker Compose). Nginx's own variables are left untouched.
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    gzip on;
+    gzip_vary on;
+    gzip_types text/css application/javascript text/javascript application/json image/svg+xml;
+
+    # /api/asesoras -> ${API_PROXY_TARGET}/asesoras: the trailing slash strips the /api prefix.
+    location /api/ {
+        proxy_pass ${API_PROXY_TARGET}/;
+        # Keep the browser's Host, port included: the API's CSRF protection compares it with Origin.
+        proxy_set_header Host $http_host;
+    }
+
+    # Vite bundles have a content hash in their names: cache them for a year.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    # Client-side routes: any other path gets index.html and React Router decides what to show.
+    location / {
+        add_header Cache-Control "no-cache";
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri /index.html;
+    }
+}
