@@ -1,0 +1,28 @@
+.brand {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.navLink {
+  padding-block: var(--space-1);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text);
+}
