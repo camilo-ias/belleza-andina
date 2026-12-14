@@ -1,0 +1,103 @@
+{
+  "page": {
+    "title": "Inscripción de asesoras",
+    "description": "Consulta el documento de la persona antes de inscribirla. Si ya fue asesora, recupera su mismo código.",
+    "privacy": "Los datos personales están protegidos por la Ley 1581 de 2012. Esta pantalla no guarda el documento ni la cuenta en el navegador. Al terminar, usa «Consultar otro documento» y cierra tu sesión."
+  },
+  "documentTypes": {
+    "CC": "Cédula de ciudadanía (CC)",
+    "CE": "Cédula de extranjería (CE)",
+    "PPT": "Permiso por protección temporal (PPT)"
+  },
+  "banks": {
+    "BANCOLOMBIA": "Bancolombia",
+    "DAVIVIENDA": "Davivienda",
+    "BOGOTA": "Banco de Bogotá",
+    "BBVA": "BBVA",
+    "NEQUI": "Nequi",
+    "DAVIPLATA": "Daviplata"
+  },
+  "accountTypes": {
+    "AHORROS": "Ahorros",
+    "CORRIENTE": "Corriente",
+    "BILLETERA": "Billetera digital"
+  },
+  "lookup": {
+    "heading": "Consultar documento",
+    "documentType": "Tipo de documento",
+    "documentNumber": "Número de documento",
+    "documentHint": "Solo números, sin puntos ni espacios.",
+    "submit": "Consultar",
+    "submitting": "Consultando…",
+    "consulted": "Documento consultado: {{type}} terminado en {{last4}}",
+    "another": "Consultar otro documento"
+  },
+  "result": {
+    "activeTitle": "La persona ya está activa",
+    "activeBody": "{{name}} ya tiene el código {{code}} y está activa. No se puede inscribir de nuevo.",
+    "notYetTitle": "Todavía no puede reingresar",
+    "notYetBody": "{{name}} (código {{code}}) se retiró en la campaña {{withdrawn}}. Podrá reingresar desde la campaña {{from}}."
+  },
+  "form": {
+    "newTitle": "Inscribir asesora nueva",
+    "newIntro": "Esta persona no está registrada. Completa todos los datos; el correo es opcional.",
+    "reentryTitle": "Reingreso de {{name}} (código {{code}})",
+    "reentryIntro": "Se retiró en la campaña {{withdrawn}} y puede reingresar. Confirma o corrige los datos. Recuperará su mismo código.",
+    "personal": "Datos personales",
+    "contact": "Contacto",
+    "account": "Cuenta de comisiones",
+    "firstNames": "Nombres",
+    "lastNames": "Apellidos",
+    "birthDate": "Fecha de nacimiento",
+    "zone": "Zona",
+    "zonePlaceholder": "Selecciona una zona",
+    "phone": "Celular",
+    "phoneHint": "10 dígitos, empieza por 3.",
+    "phoneKeep": "Celular registrado terminado en {{last4}}. Déjalo vacío para conservarlo.",
+    "email": "Correo electrónico (opcional)",
+    "accountType": "Tipo de cuenta",
+    "accountBank": "Banco o billetera",
+    "accountBankPlaceholder": "Selecciona",
+    "accountNumber": "Número de cuenta",
+    "accountNumberHint": "Cuenta de ahorros o corriente: de 9 a 16 dígitos. Billetera: 10 dígitos, empieza por 3.",
+    "accountKeep": "Cuenta registrada: {{bank}} {{type}} terminada en {{last4}}. Deja estos tres campos vacíos para conservarla.",
+    "accountKeepOption": "Conservar la cuenta registrada",
+    "submitNew": "Inscribir asesora",
+    "submitReentry": "Registrar reingreso",
+    "submitting": "Enviando…"
+  },
+  "errors": {
+    "required": "Este campo es obligatorio.",
+    "documentCc": "La cédula debe tener de 6 a 10 dígitos y no empezar por cero.",
+    "documentCe": "La cédula de extranjería debe tener 6 o 7 dígitos.",
+    "documentPpt": "El PPT debe tener de 7 a 10 dígitos.",
+    "nameLength": "Debe tener entre 2 y 60 caracteres.",
+    "nameChars": "Solo puede tener letras, espacios, tildes y apóstrofo.",
+    "birthInvalid": "Escribe una fecha válida.",
+    "birthUnderage": "La persona debe tener al menos 18 años hoy.",
+    "phone": "El celular debe tener 10 dígitos y empezar por 3.",
+    "email": "Escribe un correo válido, por ejemplo nombre@correo.co.",
+    "accountBank": "Ese banco no corresponde al tipo de cuenta.",
+    "accountNumberBank": "El número debe tener de 9 a 16 dígitos.",
+    "accountNumberWallet": "El número de la billetera debe tener 10 dígitos y empezar por 3.",
+    "accountIncomplete": "Completa tipo, banco y número, o déjalos todos vacíos para conservar la cuenta.",
+    "summary_one": "Hay {{count}} campo por corregir:",
+    "summary_other": "Hay {{count}} campos por corregir:"
+  },
+  "submitErrors": {
+    "alreadyActive": "Esta persona ya está activa. Consulta el documento de nuevo.",
+    "reentryNotAllowed": "Esta asesora todavía no puede reingresar. Consulta el documento de nuevo.",
+    "duplicate": "Esta persona ya fue inscrita hace un momento. Consulta el documento para ver su código.",
+    "concurrent": "Otra persona modificó esta asesora al mismo tiempo. Consulta el documento de nuevo.",
+    "unknownOutcome": "No sabemos si la inscripción quedó registrada. No la repitas: consulta el documento primero para ver si ya tiene código."
+  },
+  "success": {
+    "newTitle": "Asesora inscrita",
+    "reentryTitle": "Reingreso registrado",
+    "code": "Código de asesora",
+    "campaign": "Campaña de ingreso",
+    "account": "Cuenta de comisiones",
+    "accountValue": "{{bank}} {{type}} terminada en {{last4}}",
+    "another": "Inscribir a otra persona"
+  }
+}

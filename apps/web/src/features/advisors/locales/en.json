@@ -1,0 +1,103 @@
+{
+  "page": {
+    "title": "Advisor enrollment",
+    "description": "Look the person up by document before enrolling them. A former advisor gets her same code back.",
+    "privacy": "Personal data is protected by Colombian Law 1581 of 2012. This screen does not store the document or the account in the browser. When you finish, use “Look up another document” and sign out."
+  },
+  "documentTypes": {
+    "CC": "Citizenship card (CC)",
+    "CE": "Foreigner ID (CE)",
+    "PPT": "Temporary protection permit (PPT)"
+  },
+  "banks": {
+    "BANCOLOMBIA": "Bancolombia",
+    "DAVIVIENDA": "Davivienda",
+    "BOGOTA": "Banco de Bogotá",
+    "BBVA": "BBVA",
+    "NEQUI": "Nequi",
+    "DAVIPLATA": "Daviplata"
+  },
+  "accountTypes": {
+    "AHORROS": "Savings",
+    "CORRIENTE": "Checking",
+    "BILLETERA": "Digital wallet"
+  },
+  "lookup": {
+    "heading": "Look up a document",
+    "documentType": "Document type",
+    "documentNumber": "Document number",
+    "documentHint": "Digits only, no dots or spaces.",
+    "submit": "Look up",
+    "submitting": "Looking up…",
+    "consulted": "Document looked up: {{type}} ending in {{last4}}",
+    "another": "Look up another document"
+  },
+  "result": {
+    "activeTitle": "This person is already active",
+    "activeBody": "{{name}} already has code {{code}} and is active. She cannot be enrolled again.",
+    "notYetTitle": "Cannot re-enter yet",
+    "notYetBody": "{{name}} (code {{code}}) withdrew in campaign {{withdrawn}}. She can re-enter from campaign {{from}}."
+  },
+  "form": {
+    "newTitle": "Enroll a new advisor",
+    "newIntro": "This person is not registered. Fill in every field; the email is optional.",
+    "reentryTitle": "Re-entry of {{name}} (code {{code}})",
+    "reentryIntro": "She withdrew in campaign {{withdrawn}} and can re-enter. Confirm or correct the data. She keeps her same code.",
+    "personal": "Personal data",
+    "contact": "Contact",
+    "account": "Commission account",
+    "firstNames": "First names",
+    "lastNames": "Last names",
+    "birthDate": "Date of birth",
+    "zone": "Zone",
+    "zonePlaceholder": "Select a zone",
+    "phone": "Mobile phone",
+    "phoneHint": "10 digits, starts with 3.",
+    "phoneKeep": "Registered phone ending in {{last4}}. Leave empty to keep it.",
+    "email": "Email (optional)",
+    "accountType": "Account type",
+    "accountBank": "Bank or wallet",
+    "accountBankPlaceholder": "Select",
+    "accountNumber": "Account number",
+    "accountNumberHint": "Savings or checking: 9 to 16 digits. Wallet: 10 digits, starts with 3.",
+    "accountKeep": "Registered account: {{bank}} {{type}} ending in {{last4}}. Leave these three fields empty to keep it.",
+    "accountKeepOption": "Keep the registered account",
+    "submitNew": "Enroll advisor",
+    "submitReentry": "Register re-entry",
+    "submitting": "Sending…"
+  },
+  "errors": {
+    "required": "This field is required.",
+    "documentCc": "The citizenship card must have 6 to 10 digits and not start with zero.",
+    "documentCe": "The foreigner ID must have 6 or 7 digits.",
+    "documentPpt": "The PPT must have 7 to 10 digits.",
+    "nameLength": "It must have between 2 and 60 characters.",
+    "nameChars": "It can only have letters, spaces, accents and apostrophes.",
+    "birthInvalid": "Enter a valid date.",
+    "birthUnderage": "The person must be at least 18 today.",
+    "phone": "The phone must have 10 digits and start with 3.",
+    "email": "Enter a valid email, for example name@mail.co.",
+    "accountBank": "That bank does not match the account type.",
+    "accountNumberBank": "The number must have 9 to 16 digits.",
+    "accountNumberWallet": "The wallet number must have 10 digits and start with 3.",
+    "accountIncomplete": "Fill in type, bank and number, or leave all empty to keep the account.",
+    "summary_one": "{{count}} field needs fixing:",
+    "summary_other": "{{count}} fields need fixing:"
+  },
+  "submitErrors": {
+    "alreadyActive": "This person is already active. Look up the document again.",
+    "reentryNotAllowed": "This advisor cannot re-enter yet. Look up the document again.",
+    "duplicate": "This person was enrolled a moment ago. Look up the document to see her code.",
+    "concurrent": "Someone else changed this advisor at the same time. Look up the document again.",
+    "unknownOutcome": "We do not know whether the enrollment was saved. Do not repeat it: look up the document first to see whether she already has a code."
+  },
+  "success": {
+    "newTitle": "Advisor enrolled",
+    "reentryTitle": "Re-entry registered",
+    "code": "Advisor code",
+    "campaign": "Enrollment campaign",
+    "account": "Commission account",
+    "accountValue": "{{bank}} {{type}} ending in {{last4}}",
+    "another": "Enroll another person"
+  }
+}
