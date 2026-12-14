@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "Belleza Andina"
+  },
+  "nav": {
+    "label": "Main",
+    "advisorEnrollment": "Advisor enrollment",
+    "skipToContent": "Skip to main content"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "loading": "Loading…",
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Go to the home page"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "errors": {
+    "network": "Could not connect to the server. Check your connection and try again.",
+    "timeout": "The server took too long to respond. Please try again.",
+    "badRequest": "The request contains invalid data.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to do this.",
+    "notFound": "The requested resource was not found.",
+    "conflict": "The request conflicts with the current state. Refresh and try again.",
+    "businessRule": "The action could not be completed.",
+    "tooManyRequests": "Too many requests. Please wait a moment and try again.",
+    "server": "The server ran into a problem. Please try again later.",
+    "unknown": "An unexpected error occurred."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "Belleza Andina"
+  },
+  "nav": {
+    "label": "Principal",
+    "advisorEnrollment": "Inscripción de asesoras",
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "loading": "Cargando…",
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o se ha movido.",
+    "backHome": "Ir a la página de inicio"
+  },
+  "errorPage": {
+    "title": "Algo salió mal",
+    "retry": "Reintentar"
+  },
+  "errors": {
+    "network": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+    "timeout": "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
+    "badRequest": "La solicitud contiene datos no válidos.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "notFound": "No se encontró el recurso solicitado.",
+    "conflict": "La solicitud entra en conflicto con el estado actual. Actualiza e inténtalo de nuevo.",
+    "businessRule": "No se pudo completar la acción.",
+    "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+    "server": "El servidor tuvo un problema. Inténtalo más tarde.",
+    "unknown": "Se produjo un error inesperado."
+  }
+}
